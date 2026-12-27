@@ -2,6 +2,18 @@
 
 Raspberry Pi camera capture and Cloudinary upload, with CPU smoke/fire detection using a custom Ultralytics YOLO model.
 
+> **Project status:** Prototype. Detection accuracy has not been measured and there has been no field test. See [Limitations](#limitations).
+
+## How it works
+
+```text
+Raspberry Pi camera --> Cloudinary --> YOLO detector --> CSV log + annotated images
+```
+
+The Raspberry Pi takes a photo, uploads it and waits 60 seconds before the next one. A separate computer downloads new photos, runs the model and saves the detections.
+
+Related project: [Wildfire Camera Placement](https://github.com/nickefs/wildfire-camera-placement), which searches for locations that cover fire-prone land on Lesvos with as few cameras as possible.
+
 ## Structure
 
 ```text
